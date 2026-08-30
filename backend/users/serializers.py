@@ -22,7 +22,7 @@ class UserSerializer(serializers.ModelSerializer):
 
         model = User
 
-        fields = ['email', 'username', 'password']
+        fields = ['id', 'email', 'username', 'password']
 
         extra_kwargs = {
 
@@ -44,9 +44,9 @@ class UserProfileSerializer(serializers.ModelSerializer):
 
         model = User
 
-        fields = ['email', 'username', 'phone', 'avatar', 'password', 'is_host']
+        fields = ['id', 'email', 'username', 'phone', 'avatar', 'password', 'is_host']
 
-        read_only_fields = ['username', 'is_host']
+        read_only_fields = ['id', 'username', 'is_host']
 
         extra_kwargs = {
 

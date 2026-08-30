@@ -17,7 +17,7 @@ class HostSerializer(serializers.ModelSerializer):
 
         model = User
 
-        fields = ["username", "avatar"]
+        fields = ["id", "username", "avatar"]
 
     @extend_schema_field(serializers.URLField)
 

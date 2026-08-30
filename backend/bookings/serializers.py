@@ -22,7 +22,7 @@ class HostBookingGuestSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = User
-        fields = ["username", "avatar"]
+        fields = ["id", "username", "avatar"]
 
     def get_avatar(self, obj):
         if obj.avatar:

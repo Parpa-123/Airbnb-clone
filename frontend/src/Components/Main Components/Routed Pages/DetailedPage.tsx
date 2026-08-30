@@ -38,7 +38,9 @@ const DetailedPage: React.FC = () => {
   const isOwner = Boolean(
     user &&
     listing?.host &&
-    (user.id === listing.host.id || user.username === listing.host.username)
+    (user.id != null && listing.host.id != null
+      ? user.id === listing.host.id
+      : Boolean(user.username && user.username === listing.host.username))
   );
 
   useEffect(() => {
