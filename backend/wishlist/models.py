@@ -22,7 +22,13 @@ class Wishlist(TimeStampedModel):
 
         if not self.slug:
 
-            self.slug = slugify(self.name)
+            base_slug = slugify(self.name) or "wishlist"
+            self.slug = base_slug
+
+            suffix = 2
+            while Wishlist.objects.filter(slug=self.slug).exclude(pk=self.pk).exists():
+                self.slug = f"{base_slug}-{suffix}"
+                suffix += 1
 
         super().save(*args, **kwargs)
 

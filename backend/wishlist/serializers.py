@@ -60,14 +60,18 @@ class WishlistSerializer(serializers.ModelSerializer):
 
     def validate(self,attrs):
 
-        user = attrs.get("user")
+        user = self.context["request"].user
 
-        name = attrs.get("name")
+        name = attrs.get("name", "").strip()
+
+        if not name:
+            raise serializers.ValidationError({"name": "Wishlist name cannot be empty."})
 
         if Wishlist.objects.filter(user=user,name=name).exists():
 
             raise serializers.ValidationError("Wishlist with this name already exists")
 
+        attrs["name"] = name
         return attrs
 
 class WishlistDetailSerializer(serializers.ModelSerializer):
@@ -116,7 +120,7 @@ class BulkAddToWishlistSerializer(serializers.Serializer):
 
         wishlists = Wishlist.objects.filter(user=user,slug__in=wishlist)
 
-        if not wishlists.exists():
+        if wishlists.count() != len(set(wishlist)):
 
             raise serializers.ValidationError("Wishlist not found")
 

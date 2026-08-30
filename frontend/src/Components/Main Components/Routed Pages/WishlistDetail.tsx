@@ -15,7 +15,7 @@ const WishlistDetail: React.FC = () => {
 
   const handleRemove = useCallback(async (listing: Listing) => {
     try {
-      await axiosInstance.delete(`/wishlist/${slug}/delete/${listing.title_slug}`);
+      await axiosInstance.delete(`/wishlist/${slug}/delete/${listing.title_slug}/`);
       setListings((prev) => prev.filter((l) => l.id !== listing.id));
     } catch (err: unknown) {
       showError(extractErrorMessage(err, "Failed to remove from wishlist"));

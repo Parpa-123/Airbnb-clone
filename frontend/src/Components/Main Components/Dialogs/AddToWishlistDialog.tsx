@@ -18,6 +18,7 @@ const AddToWishlistDialog: React.FC<AddToWishlistDialogProps> = ({
 }) => {
     const [wishlists, setWishlists] = useState<Wishlist[]>([]);
     const [selectedWishlists, setSelectedWishlists] = useState<string[]>([]);
+    const [saving, setSaving] = useState(false);
 
     useEffect(() => {
         if (open) {
@@ -54,17 +55,27 @@ const AddToWishlistDialog: React.FC<AddToWishlistDialogProps> = ({
             return;
         }
 
+        if (saving) return;
+
+        setSaving(true);
         try {
-            await axiosInstance.post("/wishlist/bulk-add-to-wishlist/", {
+            const response = await axiosInstance.post<{ added: string[] }>("/wishlist/bulk-add-to-wishlist/", {
                 listing: listing.title_slug,
                 wishlist: selectedWishlists,
             });
+
+            if (response.data.added.length === 0) {
+                showInfo("This listing is already saved to the selected wishlists");
+                return;
+            }
 
             showSuccess(MESSAGES.WISHLIST.ADD_SUCCESS);
             onOpenChange(false);
             setSelectedWishlists([]);
         } catch (err: unknown) {
             showError(extractErrorMessage(err, "Failed to add to wishlist"));
+        } finally {
+            setSaving(false);
         }
     };
 
@@ -126,10 +137,11 @@ const AddToWishlistDialog: React.FC<AddToWishlistDialogProps> = ({
 
                                 <button
                                     type="submit"
+                                    disabled={saving}
                                     className="px-4 py-2 bg-brand text-white text-sm font-semibold rounded-lg hover:bg-brand-hover cursor-pointer transition-colors shadow-sm"
                                     style={{ backgroundColor: "var(--color-brand)" }}
                                 >
-                                    Save
+                                    {saving ? "Saving..." : "Save"}
                                 </button>
                             </div>
                         </form>

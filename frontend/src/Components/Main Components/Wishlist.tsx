@@ -9,6 +9,8 @@ import WishlistCard from "./Cards/WishlistCard";
 const Wishlist: React.FC = () => {
   const [wishlistName, setWishlistName] = useState("");
   const [wishlists, setWishlists] = useState<WishlistItem[]>([]);
+  const [createDialogOpen, setCreateDialogOpen] = useState(false);
+  const [creating, setCreating] = useState(false);
 
   useEffect(() => {
     (async () => {
@@ -22,17 +24,24 @@ const Wishlist: React.FC = () => {
   }, []);
 
   const createWishlist = useCallback(async () => {
+    const name = wishlistName.trim();
+    if (!name || creating) return;
+
+    setCreating(true);
     try {
       const res = await axiosInstance.post("/wishlist/", {
-        name: wishlistName,
+        name,
       });
       setWishlists((prev) => [...prev, res.data]);
-      showSuccess(MESSAGES.WISHLIST.CREATE_SUCCESS(wishlistName));
+      showSuccess(MESSAGES.WISHLIST.CREATE_SUCCESS(name));
       setWishlistName("");
+      setCreateDialogOpen(false);
     } catch (err: unknown) {
       showError(extractErrorMessage(err, "Failed to create wishlist"));
+    } finally {
+      setCreating(false);
     }
-  }, [wishlistName]);
+  }, [creating, wishlistName]);
 
   const deleteWishlist = useCallback(async (slug: string) => {
     try {
@@ -46,7 +55,7 @@ const Wishlist: React.FC = () => {
 
   return (
     <div className="px-6 py-10 max-w-5xl mx-auto">
-      <Dialog.Root>
+      <Dialog.Root open={createDialogOpen} onOpenChange={setCreateDialogOpen}>
         { }
         <div className="flex items-center justify-between mb-8">
           <h2 className="text-2xl font-semibold">Wishlists</h2>
@@ -111,15 +120,13 @@ const Wishlist: React.FC = () => {
                 </button>
               </Dialog.Close>
 
-              <Dialog.Close asChild>
-                <button
-                  onClick={createWishlist}
-                  disabled={!wishlistName.trim()}
-                  className="px-4 py-2 bg-brand text-white rounded-lg disabled:opacity-50 hover:bg-brand-hover cursor-pointer"
-                >
-                  Create
-                </button>
-              </Dialog.Close>
+              <button
+                onClick={createWishlist}
+                disabled={!wishlistName.trim() || creating}
+                className="px-4 py-2 bg-brand text-white rounded-lg disabled:opacity-50 hover:bg-brand-hover cursor-pointer"
+              >
+                {creating ? "Creating..." : "Create"}
+              </button>
             </div>
           </Dialog.Content>
         </Dialog.Portal>
