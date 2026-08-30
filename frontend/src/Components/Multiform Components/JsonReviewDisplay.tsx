@@ -7,6 +7,7 @@ interface JsonReviewDisplayProps {
     onSubmit: () => void;
     submitLabel?: string;
     backLabel?: string;
+    isSubmitting?: boolean;
 }
 
 const JsonReviewDisplay = ({
@@ -15,7 +16,8 @@ const JsonReviewDisplay = ({
     onBack,
     onSubmit,
     submitLabel = "Submit ✓",
-    backLabel = "← Back"
+    backLabel = "← Back",
+    isSubmitting = false,
 }: JsonReviewDisplayProps) => {
 
     const {
@@ -123,6 +125,7 @@ const JsonReviewDisplay = ({
             <div className="p-6 sm:p-8 pt-4 shrink-0 border-t border-gray-100 bg-white flex justify-between gap-4">
                 <button
                     onClick={onBack}
+                    disabled={isSubmitting}
                     className="px-8 py-3 border-2 border-gray-300 text-gray-700 font-medium
                         rounded-xl hover:bg-gray-50 hover:border-gray-400
                         transition-all duration-200 shadow-sm hover:shadow-md cursor-pointer"
@@ -132,10 +135,11 @@ const JsonReviewDisplay = ({
 
                 <button
                     onClick={onSubmit}
+                    disabled={isSubmitting}
                     className="px-8 py-3 text-white font-semibold rounded-xl hover:opacity-95 transition-opacity shadow-sm cursor-pointer"
                     style={{ backgroundColor: "var(--color-brand)" }}
                 >
-                    {submitLabel}
+                    {isSubmitting ? "Creating listing..." : submitLabel}
                 </button>
             </div>
         </div>

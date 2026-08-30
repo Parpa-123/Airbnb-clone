@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import axiosInstance from "../../../services/connect";
 import type { Listing, PaginatedResponse } from "../../../types";
 import { showSuccess, showError, MESSAGES } from "../../../utils/toastMessages";
@@ -11,20 +11,23 @@ const ListingsDashboard: React.FC = () => {
   const [loading, setLoading] = useState<boolean>(true);
   const navigate = useNavigate();
 
-  useEffect(() => {
-    const fetchListings = async () => {
-      try {
-        const res = await axiosInstance.get<Listing[] | PaginatedResponse<Listing>>("/listings/private/");
-        setListings(extractResults(res.data));
-      } catch (error: unknown) {
-        showError(MESSAGES.LISTING.FETCH_FAILED);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchListings();
+  const fetchListings = useCallback(async () => {
+    try {
+      const res = await axiosInstance.get<Listing[] | PaginatedResponse<Listing>>("/listings/private/");
+      setListings(extractResults(res.data));
+    } catch (error: unknown) {
+      showError(MESSAGES.LISTING.FETCH_FAILED);
+    } finally {
+      setLoading(false);
+    }
   }, []);
+
+  useEffect(() => {
+    fetchListings();
+
+    window.addEventListener("listing:created", fetchListings);
+    return () => window.removeEventListener("listing:created", fetchListings);
+  }, [fetchListings]);
 
   const handleDelete = async (id: number) => {
     const confirmed = window.confirm(

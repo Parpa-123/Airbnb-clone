@@ -21,6 +21,7 @@ interface MultiStepControllerProps {
 const MultiStepController = ({ onClose }: MultiStepControllerProps) => {
     const [currentStep, setCurrentStep] = useState(0);
     const [reviewMode, setReviewMode] = useState(false);
+    const [isSubmitting, setIsSubmitting] = useState(false);
     
     const { user } = useAuth();
 
@@ -32,6 +33,9 @@ const MultiStepController = ({ onClose }: MultiStepControllerProps) => {
     useEffect(() => { if (user) fetchOptions(); }, [user]);
 
     const handleFormSubmit = async (data: EntireFormData) => {
+        if (isSubmitting) return;
+
+        setIsSubmitting(true);
         try {
             const formData = new FormData();
 
@@ -64,11 +68,17 @@ const MultiStepController = ({ onClose }: MultiStepControllerProps) => {
                 });
             }
 
-            await axiosInstance.post("/listings/", formData, {
+            const response = await axiosInstance.post("/listings/", formData, {
                 headers: {
                     "Content-Type": "multipart/form-data",
                 },
             });
+
+            if (response.status < 200 || response.status >= 300 || !response.data?.id) {
+                throw new Error("Listing was not created. Please try again.");
+            }
+
+            window.dispatchEvent(new Event("listing:created"));
             showSuccess(MESSAGES.LISTING.CREATE_SUCCESS);
             dispatch(resetForm());
             onClose?.();
@@ -79,6 +89,8 @@ const MultiStepController = ({ onClose }: MultiStepControllerProps) => {
             console.error("Response status:", error?.response?.status);
 
             showError(extractErrorMessage(error, "Failed to create listing"));
+        } finally {
+            setIsSubmitting(false);
         }
     };
 
@@ -156,6 +168,7 @@ const MultiStepController = ({ onClose }: MultiStepControllerProps) => {
                 onSubmit={() => handleFormSubmit(formData)}
                 submitLabel="Submit ✓"
                 backLabel="← Back"
+                isSubmitting={isSubmitting}
             />
         );
     }
