@@ -44,7 +44,7 @@ const UserMenu: React.FC<UserMenuProps> = ({
                 onClick={onHostingClick}
                 className="hidden lg:flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-100/80 rounded-full transition-colors cursor-pointer"
             >
-                <span>{user?.is_host ? "Host an experience" : "Airbnb your home"}</span>
+                <span>{user?.is_host ? "Host an experience" : "List your home"}</span>
             </button>
 
             {/* Direct Wishlist Button for logged-in users */}
@@ -233,7 +233,7 @@ const UserMenu: React.FC<UserMenuProps> = ({
                                     className="flex items-center gap-3 mx-1.5 px-3.5 py-2 text-sm font-medium text-gray-700 rounded-xl hover:bg-gray-100 cursor-pointer outline-none transition-colors"
                                 >
                                     <FiPlusCircle className="w-4 h-4 text-gray-500" />
-                                    <span>Airbnb your home</span>
+                                    <span>List your home</span>
                                 </DropdownMenu.Item>
 
                                 <DropdownMenu.Separator className="my-1.5 h-px bg-gray-100" />

@@ -106,7 +106,7 @@ const Header: React.FC = () => {
           <div className="flex flex-wrap md:flex-nowrap items-center justify-between gap-y-3 gap-x-4">
             {/* Brand Logo */}
             <Link to="/" className="shrink-0 order-1 md:order-1 transition-transform hover:scale-[1.02] active:scale-95">
-              <img src={Img} alt="Airbnb" className="h-10 sm:h-11 w-auto cursor-pointer" />
+              <img src={Img} alt="Vacation rental platform" className="h-10 sm:h-11 w-auto cursor-pointer" />
             </Link>
 
             {/* Central Search Bar */}

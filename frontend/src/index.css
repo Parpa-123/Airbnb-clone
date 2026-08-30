@@ -3,7 +3,7 @@
 @theme {
   --font-sans: "Nunito Sans", sans-serif;
 
-  /* Airbnb Green-Blue Colors */
+  /* Vacation rental platform colors */
   --color-brand: #14B8A6; /* Tailwind teal-500 */
   --color-brand-hover: #0F766E; /* Tailwind teal-700 */
 
@@ -16,7 +16,7 @@
 
 body {
   font-family: "Nunito Sans", sans-serif;
-  color: #222222; /* Airbnb standard text color */
+  color: #222222; /* Standard text color */
 }
 
 /* Custom Scrollbar for Multiform */
@@ -47,34 +47,34 @@ body {
 
 @layer components {
 
-  /* Airbnb Swiper Wrapper */
-  .airbnb-swiper {
+  /* Rental listing swiper wrapper */
+  .rental-swiper {
     @apply relative rounded-xl overflow-hidden shadow-md;
   }
 
-  /* Translucent circular Airbnb arrow buttons */
-  .airbnb-arrow {
+  /* Translucent circular rental arrow buttons */
+  .rental-arrow {
     @apply absolute top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/70 backdrop-blur shadow-md flex justify-center items-center transition hover:bg-white/90 hover:scale-105;
   }
 
-  .airbnb-arrow-prev {
+  .rental-arrow-prev {
     @apply left-4;
   }
 
-  .airbnb-arrow-next {
+  .rental-arrow-next {
     @apply right-4;
   }
 
-  .airbnb-arrow-icon {
+  .rental-arrow-icon {
     @apply text-xl font-semibold text-gray-800 select-none;
   }
 
-  /* Airbnb pagination bullets */
-  .airbnb-pagination .swiper-pagination-bullet {
+  /* Rental pagination bullets */
+  .rental-pagination .swiper-pagination-bullet {
     @apply bg-white/70 w-2 h-2 opacity-100;
   }
 
-  .airbnb-pagination .swiper-pagination-bullet-active {
+  .rental-pagination .swiper-pagination-bullet-active {
     @apply bg-brand w-[10px] h-[10px];
   }
 }

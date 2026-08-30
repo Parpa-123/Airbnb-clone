@@ -181,7 +181,7 @@ REST_FRAMEWORK = {
 }
 
 SPECTACULAR_SETTINGS = {
-    'TITLE': 'Airbnb Clone API',
+    'TITLE': 'Vacation Rental API',
     'DESCRIPTION': 'API documentation for your project',
     'VERSION': '1.0.0',
 }
