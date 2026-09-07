@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import axiosInstance from "../../../../services/connect";
-import { showError, MESSAGES } from "../../../../utils/toastMessages";
+import { showError, showApiError, MESSAGES } from "../../../../utils/toastMessages";
+import { extractResults } from "../../../../utils/pagination";
 import type { ListingDetail } from "../../../../types";
 import type { Review } from "../../../Review Components/ReviewSlider";
 
@@ -47,7 +48,7 @@ export function useListingDetails(slug: string | undefined): UseListingDetailsRe
         (async () => {
             try {
                 const res = await axiosInstance.get(`/reviews/${slug}`);
-                setReviews(res.data);
+                setReviews(extractResults(res.data));
             } catch {
                 showError(MESSAGES.REVIEW.FETCH_FAILED);
             }
@@ -57,10 +58,10 @@ export function useListingDetails(slug: string | undefined): UseListingDetailsRe
     const submitReview = async (payload: ReviewPayload): Promise<boolean> => {
         try {
             const res = await axiosInstance.post(`/reviews/${slug}`, payload);
-            setReviews(res.data.reviews);
+            setReviews((prev) => [res.data, ...prev]);
             return true;
-        } catch {
-            showError(MESSAGES.REVIEW.SUBMIT_FAILED);
+        } catch (err: any) {
+            showApiError(err, MESSAGES.REVIEW.SUBMIT_FAILED);
             return false;
         }
     };

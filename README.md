@@ -10,7 +10,8 @@
   <h1>Ghummakad-Niwas</h1>
 
   <a href="https://airbnb-clone-2-ogpo.onrender.com/">Here is the link to the Site.</a>
-
+  <br />
+  <a href="https://drive.google.com/file/d/1FtDubbmx7UcZeO7InK7AX6AMuRZeKR4K/view?usp=sharing">Watch the Demo Video</a>
   <p>
     A full-stack booking platform.
     This project demonstrates booking logic, payments, role-based authentication,

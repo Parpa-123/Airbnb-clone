@@ -10,8 +10,6 @@ class ReviewSerializer(serializers.ModelSerializer):
     avg_rating = serializers.SerializerMethodField()
     listing = serializers.PrimaryKeyRelatedField(read_only=True)
     user = UserSerializer(read_only=True)
-    booking = serializers.PrimaryKeyRelatedField(queryset=Bookings.objects.all(), write_only=True)
-
     @extend_schema_field(serializers.FloatField)
 
     def get_avg_rating(self,obj):
@@ -33,18 +31,32 @@ class ReviewSerializer(serializers.ModelSerializer):
         }
 
     def validate(self, attrs):
-
-        booking = attrs.get('booking')
-
         user = self.context['request'].user
+        view = self.context.get('view')
+        title_slug = view.kwargs.get('title_slug') if view else None
 
-        if not booking:
+        if not title_slug:
+            raise serializers.ValidationError("Listing slug is required to post a review.")
 
-            raise serializers.ValidationError('Booking is required')
+        from bookings.models import Bookings
+        from datetime import date
 
-        if booking.guest != user:
+        has_valid_booking = Bookings.objects.filter(
+            guest=user,
+            listing__title_slug=title_slug,
+            status=Bookings.STATUS_CONFIRMED,
+            end_date__lte=date.today()
+        ).exists()
 
-            raise serializers.ValidationError('You are not the guest of this booking')
+        if not has_valid_booking:
+            raise serializers.ValidationError("You can only review listings you have completed a stay at.")
 
-        attrs.pop('booking', None)
+        existing_review = Review.objects.filter(
+            user=user,
+            listing__title_slug=title_slug
+        ).exists()
+
+        if existing_review:
+            raise serializers.ValidationError("You have already reviewed this listing.")
+
         return attrs

@@ -3,7 +3,8 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { FaPlusCircle } from "react-icons/fa";
 import axiosInstance from "../../services/connect";
 import { showSuccess, showError, extractErrorMessage, MESSAGES } from "../../utils/toastMessages";
-import type { WishlistItem } from "../../types";
+import type { WishlistItem, PaginatedResponse } from "../../types";
+import { extractResults } from "../../utils/pagination";
 import WishlistCard from "./Cards/WishlistCard";
 
 const Wishlist: React.FC = () => {
@@ -15,8 +16,8 @@ const Wishlist: React.FC = () => {
   useEffect(() => {
     (async () => {
       try {
-        const res = await axiosInstance.get("/wishlist/");
-        setWishlists(res.data);
+        const res = await axiosInstance.get<WishlistItem[] | PaginatedResponse<WishlistItem>>("/wishlist/");
+        setWishlists(extractResults(res.data));
       } catch (err: unknown) {
         showError(extractErrorMessage(err, "Failed to load wishlists"));
       }
